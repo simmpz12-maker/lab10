@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: lightblue;
+        }
+        .cody{
+            margin: auto;
+            padding: 10;
+            align-items: center;
+            justify-content: center;
+            display: block;
+        }
+        .players {
+            display: flex;
+            gap: 10px;
+            margin: auto;
+
+        }
+        .shoo {
+            border: 1px solid black;
+            width: 250px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: maroon;
+        }
+        button{
+            background-color: green;
+            color: cyan;
+            margin: auto;
+            align-items: center;
+            justify-content: center;
+        }
+        button:disabled{
+            background-color: gray;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="cody">
+        <div class="players">
+            <P id="dun"></P>
+            <div class="shoo">
+                <img src="shoo1.png" id="zurag1" width="200" height="200">
+            </div>
+            <div class="shoo">
+                <img src="shoo1.png" id="zurag2" width="200" height="200">
+            </div>
+        </div>
+
+        <p>toglogc 1iin onoo: <span id="niilber1">0</span></p>
+        <p>toglogc 2iin onoo: <span id="niilber2">0</span></p>
+
+        <button onclick="hayh1()" id="tovc1">1р тоглогч шоо хаях</button> <blockquote></blockquote>
+        <button onclick="hayh2()" id="tovc2">2р тоглогч шоо хаях</button> <blockquote></blockquote>
+        <button onclick="newgame()">SHINEER EHLEh</button>
+
+        <script>
+            let c1 = 1;
+            let c2 = 1;
+            let count1 = 0;
+            let count2 = 0;
+            let udaa1 = 0;
+            let udaa2 = 0;
+
+            function hayh1() {
+                if (c1 <= 3) {
+                    let too = Math.floor(Math.random() * 6) + 1;
+                    document.getElementById("zurag1").src = "shoo" + too + ".png";
+                    count1 += too;
+                    document.getElementById("niilber1").innerHTML = count1;
+                    c1 += 1;
+                    udaa1++
+
+                }else{
+                    document.getElementById("tovc1").disabled = true;
+                }
+                gamend()
+            }
+
+            function hayh2() {
+                if (c2 <= 3) {
+                    let too = Math.floor(Math.random() * 6) + 1;
+                    document.getElementById("zurag2").src = "shoo" + too + ".png";
+                    count2 += too;
+                    document.getElementById("niilber2").innerHTML = count2;
+                    c2 += 1;
+                    udaa2++
+                }else{
+                    document.getElementById("tovc2").disabled = true;
+                }
+                gamend()
+            }
+
+            function gamend(){
+                if(udaa1 == 3 && udaa2 == 3){
+                    let dun = document.getElementById("dun")
+                    if(count1>count2){
+                        dun.innerHTML = "1r toglogc hojloo"
+                    }else if(count2>count1){
+                        dun.innerHTML = "2r toglogc hojloo"
+                    }else{
+                        dun.innerHTML = "tentslee"
+                    }
+                }
+            }
+            function newgame(){
+                count1 = 0;
+                count2 = 0;
+                c1 = 1
+                c2 = 1
+                udaa1 = 0
+                udaa2 = 0
+                document.getElementById("niilber1").innerText = 0
+                document.getElementById("niilber2").innerText = 0
+                document.getElementById("tovc1").innerText = "1р тоглогч шоо хаях"
+                document.getElementById("tovc2").innerText = "2р тоглогч шоо хаях"
+                document.getElementById("tovc1").disabled = false;
+                document.getElementById("tovc2").disabled = false;
+                document.getElementById("dun").innerHTML = "";
+            }
+        </script>
+    </div>
+</body>
+</html>
